@@ -1,0 +1,11 @@
+# Deploy config for the meal-log proxy. Run `npx wrangler deploy` in this
+# folder. The GitHub token is NOT here: set it once with
+#   npx wrangler secret put GITHUB_PAT --name meal-log-proxy
+name = "meal-log-proxy"
+main = "meal-worker.js"
+compatibility_date = "2026-12-05"
+
+[vars]
+GITHUB_OWNER = "auckiefenstermacher19-cmd"
+GITHUB_REPO = "MyFitnessClone"
+ALLOWED_ORIGIN = "https://auckiefenstermacher19-cmd.github.io"

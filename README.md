@@ -36,17 +36,33 @@ row, committing `water: remove ...`. Both pages reuse the same `gh_token`,
 `gh_owner`, and `gh_repo` localStorage keys as the food log pages — no
 separate Settings step.
 
-## The GitHub token
+## The GitHub token (lives in a Worker, not the browser)
 
-Both pages write to GitHub from the browser, so they need a fine-grained
-personal access token with Contents: Read and Write on this repo. Enter it once
-in the Settings panel of `Food_Log_Entry.html` along with the GitHub username
-and repository name. The three values are kept in that browser's `localStorage`
-under `gh_token`, `gh_owner`, and `gh_repo`; nothing is stored in the repo.
-`Meal_Log_Editor.html` reuses the same three keys and shows "No GitHub token
-found. Configure settings in Food Log Entry first." if the entry page was never
-configured. A new browser, a new profile, or cleared site data means re-entering
-the token.
+The pages write to GitHub, which needs a token, but no browser holds it. The
+token lives only in the Cloudflare Worker `meal-log-proxy`
+(`cloudflare-worker/meal-worker.js`, the same pattern as Health-Tracker's
+habit Worker). Each page loads `gh-proxy.js` first: on a browser with no
+token saved it stores the placeholder `worker` and sends every GitHub
+contents call to the Worker, which adds the real token. The Worker only
+reads and writes `meal_log.csv` and `water_log.csv`, always on `main`.
+
+A browser that already has a real token in `localStorage` (`gh_token`) keeps
+calling GitHub directly, as before. To switch it to the Worker, clear the
+Token field in Settings and type `worker`.
+
+One-time deploy, from `cloudflare-worker/` (needs a Cloudflare login):
+
+    npx wrangler deploy
+    npx wrangler secret put GITHUB_PAT --name meal-log-proxy
+
+The token is fine-grained, Contents: Read and Write on this repo only. If the
+Worker's URL is not `https://meal-log-proxy.auckiefenstermacher19.workers.dev`,
+put the real one in `gh-proxy.js`. Tests: `node --test tests/meal-worker.test.mjs`.
+
+The Worker is not locked: its CORS rule stops other websites, not someone who
+knows the URL and calls it directly, so they could add rows to the meal or
+water log. Same exposure as the habit Worker (see Health-Tracker
+`cloudflare-worker/LOCK-PLAN.md`).
 
 There is no staging step and no review. Every submit is a direct commit to
 `main`.
