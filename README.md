@@ -7,6 +7,10 @@ files and tell Health-Tracker there is new food data.
 
 Floor map and routing: `CONTEXT.md`. Building law: `..\AGENTS.md`.
 
+Auckie mostly logs by telling Claude what he ate; Claude follows
+`log-by-chat.md` and commits the rows itself, so no token is needed on his
+side. The pages below are the other way in.
+
 ## The loop, end to end
 
 1. Open the entry page. Locally that is `Food_Log_Entry.html`; published it is

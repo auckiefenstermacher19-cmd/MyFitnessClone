@@ -20,6 +20,7 @@ Source of truth is GitHub `main`. The pages commit there directly and nothing pu
 
 ## Read next
 
-`README.md`, then the CSVs and HTML editors in this folder.
+- Log food Auckie tells you about (the main way he logs, no token): `log-by-chat.md`
+- How the pages, CSVs and workflows fit: `README.md`, then the CSVs and HTML editors in this folder.
 
 Do not merge WHOOP here. Do not write habit rows here.
