@@ -68,3 +68,22 @@ script prints them. Keep it short.
 Remove the wrong rows from `meal_log.csv` by `log_id` (never edit grams in
 place; delete and re-log), then commit
 `log: remove entry <first 8 of log_id> (<food> <date>)` and push.
+
+## Supplement stack
+
+When Auckie says he took "my stack" (or names these), log one library
+serving of each under Snack. Each library row's serving is the label's
+recommended daily dose:
+
+| food_id | grams | dose |
+|---|---|---|
+| life-extension-tmg-500mg | 1.4 | 2 liquid capsules (1000 mg) |
+| garden-of-life-vitamin-c | 0.5 | 2 capsules (500 mg) |
+| life-extension-acetyl-l-carnitine-arginate | 2.1 | 3 capsules |
+| nutricost-boron-10mg | 0.5 | 1 capsule |
+| nature-made-zinc-30mg | 0.5 | 1 tablet |
+| natures-bounty-magnesium-500mg | 1.2 | 1 tablet |
+| nature-made-d3-gummies | 5 | 2 gummies |
+
+Often taken with: on-gold-standard-casein-chocolate-supreme (34 g per scoop;
+he usually has 2 scoops = 68 g) and apple-cider-vinegar (15 g = 1 tbsp shot).
